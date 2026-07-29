@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Compounding Visualizer</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar for Inputs -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>Wealth<span>Visualizer</span></h2>
+            </div>
+            
+            <div class="input-group">
+                <div class="input-header">
+                    <label for="initialInvestment">Initial Investment</label>
+                    <span id="initialInvestmentVal">$10,000</span>
+                </div>
+                <input type="range" id="initialInvestment" min="0" max="100000" step="1000" value="10000">
+            </div>
+
+            <div class="input-group">
+                <div class="input-header">
+                    <label for="monthlySIP">Monthly Contribution (SIP)</label>
+                    <span id="monthlySIPVal">$500</span>
+                </div>
+                <input type="range" id="monthlySIP" min="0" max="10000" step="100" value="500">
+            </div>
+
+            <div class="input-group">
+                <div class="input-header">
+                    <label for="returnRate">Annual Return Rate (%)</label>
+                    <span id="returnRateVal">8%</span>
+                </div>
+                <input type="range" id="returnRate" min="1" max="30" step="0.5" value="8">
+            </div>
+
+            <div class="input-group">
+                <div class="input-header">
+                    <label for="tenure">Tenure (Years)</label>
+                    <span id="tenureVal">10 Yrs</span>
+                </div>
+                <input type="range" id="tenure" min="1" max="40" step="1" value="10">
+            </div>
+
+            <div class="toggle-container">
+                <div class="toggle-text">
+                    <label>Inflation Adjuster (3%)</label>
+                    <p>Show real purchasing power</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="inflationToggle">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="summary-cards">
+                <div class="card">
+                    <h3>Total Invested</h3>
+                    <p id="totalInvestedText">$70,000</p>
+                </div>
+                <div class="card highlight">
+                    <h3>Estimated Returns</h3>
+                    <p id="estimatedReturnsText">$32,000</p>
+                </div>
+                <div class="card total">
+                    <h3>Total Value</h3>
+                    <p id="totalValueText">$102,000</p>
+                </div>
+            </header>
+
+            <section class="chart-section">
+                <div class="chart-container">
+                    <canvas id="compoundingChart"></canvas>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
